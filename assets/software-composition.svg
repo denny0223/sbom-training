@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="350" viewBox="0 0 1050 350" role="img" xml:lang="zh-TW">
+<title>便民預約系統組成關係示意圖</title>
+<rect width="1050" height="350" fill="#fff"/>
+<g fill="none" stroke="#666" stroke-width="3" stroke-linejoin="round">
+<path d="M525.5 65 V124 M182 124 V98 H869 V124 M869 202 V231 H780.5 V255 M869 231 H953.5 V255"/>
+</g>
+<g fill="#f6f6f6" stroke="#555" stroke-width="3">
+<rect x="366.5" y="5.5" width="318" height="60" rx="7"/>
+<rect x="33.5" y="124.5" width="298" height="77" rx="7"/>
+<rect x="376.5" y="124.5" width="298" height="77" rx="7"/>
+<rect x="719.5" y="124.5" width="298" height="77" rx="7"/>
+<rect x="705.5" y="255.5" width="150" height="61" rx="7"/>
+<rect x="878.5" y="255.5" width="150" height="61" rx="7"/>
+</g>
+<g font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" fill="#222" text-anchor="middle">
+<text x="525.5" y="48" font-size="30" font-weight="700" text-anchor="middle">便民預約系統</text>
+<text x="20" y="110" font-size="20" font-weight="400" text-anchor="start" fill="#444">直接相依</text>
+<text x="182.5" y="165" font-size="30" font-weight="400" text-anchor="middle">預約程式</text>
+<text x="182.5" y="192" font-size="20" font-weight="400" text-anchor="middle" fill="#444">自行開發</text>
+<text x="525.5" y="165" font-size="30" font-weight="400" text-anchor="middle">登入套件</text>
+<text x="525.5" y="192" font-size="20" font-weight="400" text-anchor="middle" fill="#444">第三方元件</text>
+<text x="868.5" y="165" font-size="30" font-weight="400" text-anchor="middle">報表套件</text>
+<text x="868.5" y="192" font-size="20" font-weight="400" text-anchor="middle" fill="#444">第三方元件</text>
+<text x="665" y="241" font-size="20" font-weight="400" text-anchor="end" fill="#444">間接相依</text>
+<text x="780.5" y="298" font-size="30" font-weight="700" text-anchor="middle">PDF 元件</text>
+<text x="953.5" y="298" font-size="30" font-weight="700" text-anchor="middle">字型元件</text>
+</g>
+</svg>
