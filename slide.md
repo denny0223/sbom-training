@@ -261,6 +261,8 @@ SPDX 2.3：`relationships` / `DEPENDS_ON`
 2. **Dependency graph**（相依關係）
 3. **Export SBOM**（匯出清單）
 
+匯出的是專案的相依清單（Source SBOM）。
+
 [GitHub 官方操作說明](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom)
 
 ---
@@ -274,6 +276,8 @@ SPDX 2.3：`relationships` / `DEPENDS_ON`
 3. 點選 **Check pasted SBOM**
 
 **Schema validation**：檢查欄位與資料結構是否符合規格。
+
+內部系統的 SBOM，不要貼到公開網站。
 
 ---
 
@@ -376,14 +380,18 @@ SBOM、弱點掃描報告、授權合規聲明是不同的資料。
 
 ---
 
-# 系統從 2.4 更新到 2.5
+# 系統改版，SBOM 也要更新
 
-| 系統版本 | SBOM |
-| --- | --- |
-| 2.4 | 2.4 的元件清單 |
-| 2.5 | 2.5 的元件清單 |
+**Python 官方發布案例（Windows x64）**
 
-新舊兩份都留著，可以比對改版後新增、移除或換了哪些元件。
+| 軟體版本 | 安裝程式 | SBOM |
+| --- | --- | --- |
+| 3.14.0 | [EXE](https://www.python.org/ftp/python/3.14.0/python-3.14.0-amd64.exe) | [SPDX JSON](https://www.python.org/ftp/python/3.14.0/python-3.14.0-amd64.exe.spdx.json) |
+| 3.14.1 | [EXE](https://www.python.org/ftp/python/3.14.1/python-3.14.1-amd64.exe) | [SPDX JSON](https://www.python.org/ftp/python/3.14.1/python-3.14.1-amd64.exe.spdx.json) |
+
+機關：每個交付版本的 SBOM 都要留檔，不要只存連結。
+
+廠商：可用 [GitLab Package Registry](https://docs.gitlab.com/user/packages/generic_packages/) 等平台，隨版本一起存放與發布。
 
 ---
 
@@ -517,7 +525,7 @@ img { vertical-align: middle; }
 
 # 附錄：三個不同的 version
 
-Laravel 範例
+[Laravel 範例](https://raw.githubusercontent.com/CycloneDX/cyclonedx-php-composer/defcbfed77054ae9659eb6092422456bb24c1114/demo/laravel-7.12.0/results/bom.1.6.json)
 
 | 意義 | 原始欄位 | 值 |
 | --- | --- | --- |
@@ -529,21 +537,39 @@ Laravel 範例
 
 ---
 
-# 附錄：實際元件與相依關係
+# 附錄：元件資訊（CycloneDX）
 
-CycloneDX 範例，元件欄位摘錄：
+Laravel 範例：`laravel/framework`，版本 `v7.30.6`
 
-```json
-{"group": "laravel", "name": "framework", "version": "v7.30.6"}
-```
-
-SPDX 範例，相依關係欄位摘錄：
+![w:960 群組、名稱、版本與 JSON 欄位對照](assets/component-fields.svg)
 
 ```json
-{"spdxElementId": "SPDXRef-PACKAGE-cpython",
- "relationshipType": "DEPENDS_ON",
- "relatedSpdxElement": "SPDXRef-PACKAGE-bzip2"}
+{
+  "group": "laravel",
+  "name": "framework",
+  "version": "v7.30.6"
+}
 ```
+
+[原始 SBOM（CycloneDX 1.6）](https://github.com/CycloneDX/cyclonedx-php-composer/blob/defcbfed77054ae9659eb6092422456bb24c1114/demo/laravel-7.12.0/results/bom.1.6.json)
+
+---
+
+# 附錄：相依關係（SPDX）
+
+![w:960 CPython 相依於 bzip2](assets/spdx-dependency.svg)
+
+```json
+{
+  "spdxElementId": "SPDXRef-PACKAGE-cpython",
+  "relationshipType": "DEPENDS_ON",
+  "relatedSpdxElement": "SPDXRef-PACKAGE-bzip2"
+}
+```
+
+這兩個 ID 對應元件清單裡的 `SPDXID`。
+
+[原始 SBOM（SPDX 2.3）](https://www.python.org/ftp/python/3.14.0/python-3.14.0-amd64.exe.spdx.json)
 
 ---
 
@@ -561,21 +587,26 @@ SPDX 範例，相依關係欄位摘錄：
 
 ---
 
-# 附錄：SBOM 產製與漏洞比對工具
+# 附錄：SBOM 相關工具
 
-- [GitHub Export SBOM 官方文件](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom)
-- [資安院 SBOM 與 OSV 工具教材](https://material.nics.nat.gov.tw/material/maintainable/Guide_to_SBOM_and_OSV_Tools/)
-- [資安院 ex-sbom 檢視工具](https://material.nics.nat.gov.tw/material/maintainable/sbom-gui-tool)
-- [OSV 漏洞資料庫](https://osv.dev/)
+| 想做什麼？ | 參考工具 |
+| --- | --- |
+| 檢視元件與相依關係 | [資安院 ex-sbom](https://material.nics.nat.gov.tw/material/maintainable/sbom-gui-tool/)（本機工具，會連網查詢） |
+| 檢查 SBOM 格式 | [sbomify SBOM Checker](https://sbomify.com/tools/sbom-checker/)（線上工具） |
+| 產生 SBOM | Syft、Trivy |
+| 比對已知漏洞 | OSV-Scanner |
+
+[資安院：SBOM 開源工具使用說明](https://material.nics.nat.gov.tw/material/maintainable/Guide_to_SBOM_and_OSV_Tools/)
+
+內部系統的 SBOM，先確認工具會不會把資料傳到外部。
 
 ---
 
-# 附錄：公開範例與練習工具
+# 附錄：公開 SBOM 範例
 
 - [Laravel：CycloneDX 1.6](https://github.com/CycloneDX/cyclonedx-php-composer/blob/defcbfed77054ae9659eb6092422456bb24c1114/demo/laravel-7.12.0/results/bom.1.6.json)
 - [Python 3.14.0 Windows x64：SPDX 2.3](https://www.python.org/ftp/python/3.14.0/python-3.14.0-amd64.exe.spdx.json)
 - [SPDX Maven 小型範例](https://github.com/spdx/spdx-examples/blob/08a3552c7a5348f79ae996196a5c4f99e068607e/software/example8/spdx2.3/examplemaven-0.0.1.spdx.json)
-- [sbomify 線上格式檢查工具](https://sbomify.com/tools/sbom-checker/)
 
 前兩份完整 JSON 隨教材包提供。
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="130" viewBox="0 0 1000 130" role="img" xml:lang="zh-TW">
+<title>laravel/framework 版本 v7.30.6：群組、名稱及版本的欄位對照</title>
+<rect width="1000" height="130" fill="#fff"/>
+<g fill="#f6f6f6" stroke="#555" stroke-width="2.5">
+  <rect x="31" y="8" width="270" height="114" rx="7"/>
+  <rect x="353" y="8" width="298" height="114" rx="7"/>
+  <rect x="703" y="8" width="266" height="114" rx="7"/>
+</g>
+<g font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" text-anchor="middle" fill="#222">
+  <text x="166" y="36" font-size="23">群組</text><text x="502" y="36" font-size="23">名稱</text><text x="836" y="36" font-size="23">版本</text>
+  <text x="166" y="76" font-size="33" font-weight="700">laravel</text><text x="502" y="76" font-size="33" font-weight="700">framework</text><text x="836" y="76" font-size="33" font-weight="700">v7.30.6</text>
+  <text x="166" y="105" font-size="22" fill="#555" font-family="monospace">group</text><text x="502" y="105" font-size="22" fill="#555" font-family="monospace">name</text><text x="836" y="105" font-size="22" fill="#555" font-family="monospace">version</text>
+  <text x="327" y="76" font-size="32" fill="#555">/</text>
+</g>
+</svg>

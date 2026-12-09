@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="145" viewBox="0 0 1000 145" role="img" xml:lang="zh-TW">
+<title>CPython 相依於 bzip2；SPDX DEPENDS_ON 關係的方向</title>
+<rect width="1000" height="145" fill="#fff"/>
+<g fill="#f6f6f6" stroke="#555" stroke-width="2.5"><rect x="32" y="12" width="280" height="121" rx="7"/><rect x="688" y="12" width="280" height="121" rx="7"/></g>
+<g fill="none" stroke="#555" stroke-width="3" stroke-linejoin="round"><path d="M328 72 H672 m-13 -9 13 9 -13 9"/></g>
+<g font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" text-anchor="middle" fill="#222">
+  <text x="172" y="66" font-size="37" font-weight="700">CPython</text><text x="172" y="99" font-size="23" fill="#444">Python 直譯器</text>
+  <text x="828" y="66" font-size="37" font-weight="700">bzip2</text><text x="828" y="99" font-size="23" fill="#444">資料壓縮元件</text>
+  <text x="500" y="53" font-size="25" font-family="monospace">DEPENDS_ON</text><text x="500" y="108" font-size="26">相依於</text>
+</g>
+</svg>
