@@ -4,39 +4,87 @@ size: 16:9
 paginate: true
 lang: zh-TW
 author: Denny Huang（黃一晉）
-title: 軟體物料清單（SBOM）介紹
-description: 我們知道自己使用的軟體裡有什麼嗎？臺北市政府開源指引培訓。
+title: 軟體物料清單（SBOM）介紹：SPDX、CycloneDX 與機關實務
+description: 臺北市政府開源指引培訓。介紹 SBOM、SPDX、CycloneDX、格式檢查與訪商維護，附 JSON 範例。
 url: https://denny.one/sbom-training/
-style: |
-  section .sbom-type-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    align-items: start;
-    text-align: center;
-    margin: 0.55em 0;
-  }
-  section .sbom-type-grid > div { min-width: 0; }
-  section .sbom-type-grid h2 { font-size: 1.04em !important; margin: 0 0 0.5em !important; line-height: 1.25 !important; }
-  section .sbom-type-grid img {
-    display: block;
-    box-sizing: border-box;
-    width: 100% !important;
-    height: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: center;
-    margin: 0;
-  }
-  section .sbom-type-grid p { font-size: 0.9em !important; line-height: 1.35 !important; margin: 0.4em 0 !important; }
-  section .sbom-type-grid .sbom-detail { font-size: 0.82em !important; }
+image: https://denny.one/sbom-training/assets/og-image.png
 ---
+
+# 軟體物料清單（SBOM）
+
+## 我們知道自己使用的軟體裡有什麼嗎？
+
+Denny Huang（黃一晉）
+
+臺北市政府開源指引培訓  
+2026.12.09／12.11
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["PresentationDigitalDocument", "LearningResource"],
+      "@id": "https://denny.one/sbom-training/#deck",
+      "url": "https://denny.one/sbom-training/",
+      "name": "軟體物料清單（SBOM）介紹：SPDX、CycloneDX 與機關實務",
+      "headline": "軟體物料清單（SBOM）：我們知道自己使用的軟體裡有什麼嗎？",
+      "description": "臺北市政府開源指引培訓投影片。從資安案例認識軟體物料清單（SBOM）、SPDX 與 CycloneDX 國際標準、格式檢查、廠商訪商與改版維護實務，附公開 JSON 範例。",
+      "inLanguage": "zh-TW",
+      "author": {
+        "@type": "Person",
+        "name": "Denny Huang（黃一晉）",
+        "alternateName": ["Denny Huang", "黃一晉"],
+        "url": "https://denny.one/"
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-11",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://denny.one/sbom-training/assets/og-image.png",
+        "width": 1280,
+        "height": 720
+      },
+      "isAccessibleForFree": true,
+      "educationalUse": "培訓教材",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "機關業務、專案承辦、採購與資訊人員"
+      },
+      "about": [
+        "Software Bill of Materials (SBOM)",
+        "SPDX",
+        "CycloneDX",
+        "軟體供應鏈安全",
+        "開源軟體授權與治理"
+      ],
+      "keywords": "SBOM, 軟體物料清單, Software Bill of Materials, SPDX, CycloneDX, 軟體供應鏈, 開源授權, 漏洞比對, 臺北市政府開源指引"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Denny Huang",
+          "item": "https://denny.one/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "軟體物料清單（SBOM）介紹",
+          "item": "https://denny.one/sbom-training/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <script>
 document.head.insertAdjacentHTML('afterbegin', '<base target="_blank">');
-
+document.querySelector('.bespoke-marp-osc')?.setAttribute('data-nosnippet', '');
 if (window.location.hostname === 'denny.one') {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
@@ -49,15 +97,6 @@ if (window.location.hostname === 'denny.one') {
   document.head.appendChild(script);
 }
 </script>
-
-# 軟體物料清單（SBOM）
-
-## 我們知道自己使用的軟體裡有什麼嗎？
-
-Denny Huang（黃一晉）
-
-臺北市政府開源指引培訓  
-2026.12.09／12.11
 
 ---
 
@@ -223,24 +262,51 @@ section .news-caveat { font-size: 0.68em !important; line-height: 1.4; margin: 0
 
 # SBOM 是從哪裡產生的？
 
+<style scoped>
+.sbom-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+  text-align: center;
+  margin: 0.55em 0;
+}
+.sbom-type-grid > div { min-width: 0; }
+.sbom-type-grid h2 { font-size: 1.04em !important; margin: 0 0 0.5em !important; line-height: 1.25 !important; }
+.sbom-type-grid img {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+}
+.sbom-type-grid p { font-size: 0.9em !important; line-height: 1.35 !important; margin: 0.4em 0 !important; }
+.sbom-type-grid .sbom-detail { font-size: 0.82em !important; }
+</style>
+
 <!-- _footer: "照片來源：[Laliv g](https://commons.wikimedia.org/wiki/File:Bento_ingredients.jpg) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)　·　[Kent Wang](https://commons.wikimedia.org/wiki/File:Tsukiji_Market_2017_%2838052266396%29.jpg) / [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)　·　[MassaWikiniki](https://commons.wikimedia.org/wiki/File:Homemade_lunch_box.jpg) / [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)" -->
 
 <div class="sbom-type-grid">
   <div>
     <h2>Source SBOM</h2>
-    <img src="assets/source-bento-ingredients.jpg" alt="便當食材">
+    <img src="assets/source-bento-ingredients.jpg" alt="便當食材" width="1275" height="720">
     <p>查看食譜與備料清單</p>
     <p class="sbom-detail">原始碼與套件資料</p>
   </div>
   <div>
     <h2>Build SBOM</h2>
-    <img src="assets/build-tamagoyaki.jpg" alt="築地市場製作玉子燒">
+    <img src="assets/build-tamagoyaki.jpg" alt="築地市場製作玉子燒" width="1080" height="720">
     <p>記錄料理過程</p>
     <p class="sbom-detail">軟體建置過程</p>
   </div>
   <div>
     <h2>Analyzed SBOM</h2>
-    <img src="assets/analyzed-bento.jpg" alt="完成的手作便當">
+    <img src="assets/analyzed-bento.jpg" alt="完成的手作便當" width="1080" height="810">
     <p>從成品辨識食材</p>
     <p class="sbom-detail">安裝檔等軟體成品</p>
   </div>
