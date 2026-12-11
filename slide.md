@@ -78,6 +78,70 @@ Denny Huang（黃一晉）
 
 ---
 
+# 如果今天這些服務都不能用了？
+
+<style>
+section .news-extract { border-left: 4px solid #b6bcc1; padding: 0.3em 0.7em; margin: 0.4em 0; }
+section .news-source { font-size: 0.66em !important; line-height: 1.4; margin: 0 0 0.25em !important; }
+section .news-body { font-size: 1em; line-height: 1.35; font-weight: 600; }
+section .news-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin: 0.2em 0 0.45em; align-items: start; }
+section .news-pair .news-extract { margin: 0; }
+section .news-crop { display: block; width: auto !important; height: auto !important; max-width: 100% !important; max-height: 168px !important; object-fit: contain; object-position: left center; margin: 0 !important; }
+section .news-pair .news-crop { max-height: 142px !important; }
+section .news-caveat { font-size: 0.68em !important; line-height: 1.4; margin: 0.4em 0 !important; }
+</style>
+
+<div class="news-extract">
+  <p class="news-source">上報 · 2026.10.22 · <a href="https://www.upmedia.mg/tw/international/headlines/272095">原文</a> · <a href="https://tw.news.yahoo.com/php%E5%9A%B4%E9%87%8D%E6%BC%8F%E6%B4%9E%E8%A1%9D%E6%93%8A%E5%85%A8%E7%90%83-%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99-%E5%BA%A6%E9%97%9C%E9%96%89-%E8%B3%87%E5%AE%89%E7%BD%B2%E6%80%A5%E7%99%BC%E8%AD%A6%E5%91%8A-065900893.html">轉載</a></p>
+  <div class="news-body" data-news-crop="upmedia">PHP嚴重漏洞衝擊全球！高市早苗個人網站一度關閉、資安署急發警告</div>
+</div>
+
+日本部分政府網站、銀行與餐飲預約服務暫停。
+
+有主機服務 10/23 停用 PHP，到 11/4 還在安排恢復。
+
+**就算只是預防性停機，服務也已經中斷了。**
+
+<p class="news-caveat">參考來源：<a href="https://www.cna.com.tw/news/ait/202610220169.aspx">中央社（10/22）</a> · <a href="https://hminfo.canon.jp/faq/show/505?back=front%2Fcategory%3Ashow&amp;category_id=105&amp;page=1&amp;site_domain=default&amp;sort=sort_adjust_value&amp;sort_order=asc">Canon HOME（11/4）</a></p>
+
+---
+
+# 為什麼詐騙集團知道這麼多？
+
+<div class="news-pair">
+<div class="news-extract">
+  <p class="news-source">中央社 · 2026.11.04 · <a href="https://www.cna.com.tw/news/aopl/202611040052.aspx">原文</a></p>
+  <div class="news-body" data-news-crop="cna">訂位系統資安事件　新航4.6萬筆訂位紀錄恐受波及</div>
+</div>
+<div class="news-extract">
+  <p class="news-source">台灣事實查核中心 · 2026.12.08 · <a href="https://tfc-taiwan.org.tw/fact-check-reports/cathay-pacific-booking-alert-line-scam-warning/">原文</a></p>
+  <div class="news-body" data-news-crop="tfc">網傳「國泰航空訂位異常通知」是詐騙 誘導加入非官方LINE帳號</div>
+</div>
+</div>
+
+<p>香港已有詐騙案用外洩的旅客與航班資料冒充客服，<br>有受害者損失 120 萬港幣。<span class="news-source">（<a href="https://www.hkpc.org/en/about-us/media-centre/media-message/2026/stay-alert-data-security-incident?template=hkpc_text">HKCERT，10/30</a>）</span></p>
+
+**系統資料一旦外洩，姓名、航班和行程就會變成詐騙的素材。**
+
+---
+
+# 如果今天收到資安署的通知？
+
+<div class="news-extract">
+  <p class="news-source">資通安全署 · 2026.10.22 · <a href="https://web.moda.gov.tw/ACS/press/news/press/21134">原文</a></p>
+  <div class="news-body" data-news-crop="acs">網站開發程式語言PHP釋出緊急安全更新 資安署呼籲儘速完成修補</div>
+</div>
+
+## 我們機關有哪些系統用到 PHP？
+
+- 用的是哪個版本？
+- 哪些系統可能受影響？
+- 有資料可以查，還是要一家一家問廠商？
+
+平時就有元件與版本資料，收到通知時才能更快盤點。
+
+---
+
 # 廠商交了一份 `sbom.json`
 
 上午填的檢核表，有一項是 SBOM。
